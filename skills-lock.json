@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "memory-md-management": {
+      "commit": "fe73fb33a09ee6562eeec7415a3f9a3bcf795177",
+      "computedHash": "efcd223e4778ec8833d32f5fdf43776854344384e6be5c6b65661246f2662c85",
+      "skillPath": "plugins/developer-kit-core/skills/memory-md-management/SKILL.md",
+      "source": "giuseppe-trisciuoglio/developer-kit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
