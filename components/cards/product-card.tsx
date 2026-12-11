@@ -10,8 +10,16 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className={`flex h-full w-full flex-col border border-ink/15 bg-paper p-4 transition-colors hover:border-ink hover:bg-white ${focusRing}`}
+      className={`group flex h-full w-full flex-col border border-ink/15 bg-paper p-4 transition-colors hover:border-ink hover:bg-white ${focusRing}`}
     >
+      <div className="relative aspect-square overflow-hidden rounded-xl border border-ink/10 bg-white">
+        <img
+          src={product.img}
+          alt={product.name}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+      </div>
       <span className="text-xs text-ink/60">{product.category}</span>
       <span className="mt-2 font-display text-base font-semibold leading-snug text-ink">
         {product.name}

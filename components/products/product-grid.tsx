@@ -1,6 +1,5 @@
 import type { Product } from "@/lib/mock-products";
-
-import { ProductCard } from "../ui/cards/product-card";
+import { ProductCard } from "../cards/product-card";
 
 export function ProductGrid({ products }: { products: Product[] }) {
   if (products.length === 0) {

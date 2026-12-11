@@ -44,17 +44,17 @@
   - **Do:** Create `app/products/page.tsx` (server component) with mock product data, category groups (Textiles, Drinkware/Objects, Stationery/Planners, Stickers), a presentation-only filters region (static UI, no filtering logic), and `product-grid`. Export Spanish `metadata` (title/description). Do not add a nested `<main>`.
   - **Done when:** `/products` returns 200; card shows name, `$` price, link to `/products/[slug]`; filters present but presentation-only; Spanish copy; mock source documented; Spanish `metadata` exported; no nested `<main>`; grid uses 2 columns on small screens and 3 columns on desktop monitors (RNF-003).
 
-- [ ] **T08 — Product detail route (PDP) at `/products/[slug]`**
+- [x] **T08 — Product detail route (PDP) at `/products/[slug]`**
   - **Covers:** RF-004, RF-017, RF-019, RNF-004, RNF-006
   - **Do:** Create `app/products/[slug]/page.tsx` using `product-detail` + variant selector + personalization field; mock lookup by slug. Export `generateMetadata` producing Spanish per-product title/description. Do not add a nested `<main>`.
   - **Done when:** `/products/<slug>` renders title, description, ARS price, variant selector (when variants exist), empty personalization field; selection interaction works; no order submission; Spanish copy; `generateMetadata` yields Spanish per-product metadata; no nested `<main>`.
 
-- [ ] **T09 — About-us module + route at `/about-us`**
+- [x] **T09 — About-us module + route at `/about-us`**
   - **Covers:** RF-005, RF-009, RF-017, RF-019, RF-021, RNF-004
   - **Do:** Build `components/about-us/brand-story.tsx`, `process-sublimation.tsx`, `process-stickers.tsx`, `delivery-whatsapp.tsx`; compose in `app/about-us/page.tsx` and export Spanish `metadata`. Do not add a nested `<main>`.
   - **Done when:** `/about-us` returns 200; includes brand story, sublimation + sticker process, Córdoba home-delivery + WhatsApp/alias closure; states no pickup; Spanish copy; Spanish `metadata` exported; presentation-only components; no nested `<main>`.
 
-- [ ] **T10 — Verification pass (build, lint, tests, routes, a11y/responsive)**
+- [x] **T10 — Verification pass (build, lint, tests, routes, a11y/responsive)**
   - **Covers:** RNF-001, RNF-002, RNF-003, RNF-004, RNF-007
   - **Do:** Run `npm run build`, `npm run lint`, `npm test`; manually visit `/`, `/products`, `/products/<slug>`, `/about-us`.
   - **Done when:** Build + lint + tests pass; all core routes 200 with one navbar/footer and exactly one `<main>`; navbar links only to implemented routes; Spanish copy; `lang="es-AR"`; ARS `$` formatting; no overflow at ~360px; semantic landmarks + labels confirmed; imports use `@/`.

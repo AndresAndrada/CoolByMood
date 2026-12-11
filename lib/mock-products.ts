@@ -11,6 +11,8 @@
  * A selectable option for a product (e.g. a size or a colour).
  * `id` is a stable English identifier; `label` is Spanish customer copy.
  */
+import img from "../assests/coolbymood.jpeg";
+
 export type ProductVariant = {
   id: string;
   label: string;
@@ -18,6 +20,7 @@ export type ProductVariant = {
 
 export type Product = {
   id: number;
+  img: typeof img.src;
   slug: string;
   name: string;
   category: string;
@@ -29,6 +32,7 @@ export type Product = {
 export const mockProducts: Product[] = [
   {
     id: 1,
+    img: img.src,
     slug: "remera-oversize-estampada",
     name: "Remera oversize estampada",
     category: "Textiles",
@@ -43,6 +47,7 @@ export const mockProducts: Product[] = [
   },
   {
     id: 2,
+    img: img.src,
     slug: "buzo-canguro-personalizado",
     name: "Buzo canguro personalizado",
     category: "Textiles",
@@ -57,6 +62,7 @@ export const mockProducts: Product[] = [
   },
   {
     id: 3,
+    img: img.src,
     slug: "botella-termica-con-nombre",
     name: "Botella térmica con nombre",
     category: "Bebidas y objetos",
@@ -69,6 +75,7 @@ export const mockProducts: Product[] = [
   },
   {
     id: 4,
+    img: img.src,
     slug: "taza-ceramica-ilustrada",
     name: "Taza de cerámica ilustrada",
     category: "Bebidas y objetos",
@@ -77,6 +84,7 @@ export const mockProducts: Product[] = [
   },
   {
     id: 5,
+    img: img.src,
     slug: "planner-semanal-a5",
     name: "Planner semanal A5",
     category: "Papelería y planners",
@@ -85,6 +93,7 @@ export const mockProducts: Product[] = [
   },
   {
     id: 6,
+    img: img.src,
     slug: "stickers-troquelados-x12",
     name: "Stickers troquelados x12",
     category: "Stickers",

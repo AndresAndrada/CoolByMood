@@ -1,4 +1,5 @@
 import Link from "next/link";
+import img from "../../assests/coolbymood.jpeg";
 
 const navLinks = [
   { href: "/", label: "Inicio" },
@@ -20,7 +21,7 @@ export function Navbar() {
           href="/"
           className={`font-display text-xl font-semibold tracking-tight text-ink transition-colors hover:text-cobalt ${focusRing}`}
         >
-          coolbymood
+          <img src={img.src} alt="coolbymood" className="w-24 h-16" />
         </Link>
         <ul className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm text-ink/80">
           {navLinks.map((link) => (

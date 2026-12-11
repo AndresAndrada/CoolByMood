@@ -1,15 +1,15 @@
 ---
-description: Planifica una nueva funcionalidad antes de tocar codigo
-agent: plan
+description: Plan a new feature before touching any code
+agent: Plannificator
 ---
-Quiero añadir esta funcionalidad $ARGUMENTS
+I want to add this feature: $ARGUMENTS
 
-Andres de escribir codigo, prepérame la planificación de la funcionalidad con:
-1. Como la vas a implementar, respentando las reglas de AGENTS.md.
-2. Que archivos vas a modificar y que cambia en cada uno de ellos.
-3. Los casos límites y las dudas que debo decidir yo antes de empezar.
-4. Que actualizarías en AGENTS.md y en MEMORY.md.
+Before writing any code, please prepare a plan for this feature, including:
+1. How you intend to implement it, while adhering to the rules in AGENTS.md.
+2. Which files you will modify and what changes will be made to each.
+3. Any edge cases or questions that I need to resolve before you begin.
+4. What updates you would make to AGENTS.md and MEMORY.md.
 
-Ten en cuenta el estado actual del proyecto: @MEMORY.md
+Take into account the current state of the project: @MEMORY.md
 
-No modifiques ningún archivo hasta que apruebe el plan.
+Do not modify any files until I have approved the plan.
