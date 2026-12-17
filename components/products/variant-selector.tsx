@@ -2,15 +2,24 @@
 
 import { useId } from "react";
 
-import { useVariantSelection } from "@/hooks/use-variant-selection";
 import type { ProductVariant } from "@/lib/mock-products";
 
-export function VariantSelector({ variants }: { variants: ProductVariant[] }) {
-  const { selectedVariant, selectedVariantId, selectVariant } =
-    useVariantSelection(variants);
+export type VariantSelectorProps = {
+  variants: ProductVariant[];
+  selectedVariantId: string;
+  onSelect: (variantId: string) => void;
+};
+
+export function VariantSelector({
+  variants,
+  selectedVariantId,
+  onSelect,
+}: VariantSelectorProps) {
   const fieldId = useId();
   const legendId = `${fieldId}-legend`;
   const name = `${fieldId}-variant`;
+  const selectedVariant =
+    variants.find((variant) => variant.id === selectedVariantId) ?? null;
 
   return (
     <fieldset className="border-0 p-0">
@@ -38,7 +47,7 @@ export function VariantSelector({ variants }: { variants: ProductVariant[] }) {
                 name={name}
                 value={variant.id}
                 checked={isSelected}
-                onChange={() => selectVariant(variant.id)}
+                onChange={() => onSelect(variant.id)}
                 className="peer sr-only"
               />
               <label

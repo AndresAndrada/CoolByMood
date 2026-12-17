@@ -24,11 +24,11 @@ Language: English for codebase, API contracts, database schemas, and technical d
 - Keep customer email optional in checkout; never require it as a mandatory field in the MVP.
 
 #### Commands
-- `npm run dev` — Run local development server (http://localhost:3000)
-- `npm run build` — Verify production build and TypeScript compilation
-- `npm run lint` — Run linter checks
-- `npm run typecheck` — Run TypeScript type checks (if configured)
-- `npm exec sequelize-cli db:migrate` — Run PostgreSQL migrations
+- `pnpm run dev` — Run local development server (http://localhost:3000)
+- `pnpm run build` — Verify production build and TypeScript compilation
+- `pnpm run lint` — Run linter checks
+- `pnpm run typecheck` — Run TypeScript type checks (if configured)
+- `pnpm exec sequelize-cli db:migrate` — Run PostgreSQL migrations
 
 ## Project Directory Structure
 - `app/` — Next.js App Router pages, layouts, error/loading boundaries, and Route Handlers
@@ -38,10 +38,15 @@ Language: English for codebase, API contracts, database schemas, and technical d
   - `app/checkout/` — Guest checkout form and WhatsApp redirect summary
   - `app/admin/` — Protected minimal backoffice for catalog, pricing, stock, and orders
 - `components/` — Modular UI components (product cards, customization inputs, cart, checkout form, admin views)
-- `hooks/` — Custom React hooks for client state, cart persistence, and API calls
+  - `components/ui/` — Modular UI components (product cards, customization inputs, cart, checkout form, admin views, buttons, forms)
+    - `components/ui/navbar.tsx` — Navbar UI component
+    - `components/ui/footer.tsx` — Footer UI component
+- `hooks/` — Custom React hooks for client state, API calls.
+- `stores/` — Custom React hooks for client state, create general states like cart, checkout, and admin with persistence support without business logic.
 - `services/` — Domain logic (order calculation, WhatsApp message builder, Cloudinary upload helper, DB services)
 - `lib/` — Shared utilities, Sequelize initialization, validation schemas, and ARS formatting helpers
 - `models/` — Sequelize models (`Product`, `ProductVariant`, `Order`, `OrderItem`)
+- `types/` — TypeScript type definitions for common entities (e.g., `Product`, `ProductVariant`, `Order`, `OrderItem`)
 - `migrations/` — Sequelize database migrations
 - `seeders/` — Initial catalog seed data (textiles, sublimation items, stickers)
 
@@ -58,6 +63,15 @@ Language: English for codebase, API contracts, database schemas, and technical d
 5. **Database Persistence:** Persist orders, items, customization notes, and delivery details in PostgreSQL using Sequelize transactions when creating orders or adjusting stock.
 6. **Component Architecture:** Keep UI components focused on presentation/interaction; encapsulate reusable client state/fetching in `/hooks` and domain/DB/Cloudinary logic in `/services`.
 7. **No Independent Decisions:** Present a concise implementation plan and request user approval before modifying files or adding dependencies.
+
+## Skills Policy
+- Canonical skill payload lives in `.agents/skills/`. Do not duplicate it into `skills/`, `.claude/skills/`, or other agent-specific folders.
+- Active for this MVP: `frontend-design` (design guidance for pending cart/checkout/admin UI). It must not override the constitution, approved specs, or existing design tokens.
+- Excluded: `memory-md-management` (it targets `CLAUDE.md`; this project's memory contract is `AGENTS.md` + `MEMORY.md`).
+- `skills-lock.json` is not used by the app; do not re-add it unless an external installer is deliberately adopted.
+- **Skill review at task close (mandatory):** at the end of every task, re-evaluate every active skill against the remaining MVP scope. State in the task report whether it stays or should be removed; if a skill is no longer useful, remove it from `.agents/skills/` and record the decision in `MEMORY.md`. Never keep a skill by inertia.
+- When removing a skill, remove every junction/wrapper that points to it (e.g. `.claude/skills`, `.grok/skills`, `.minimax/skills`, etc.) with a non-recursive `rmdir`/junction removal so no dangling links remain.
+
 
 <!-- BEGIN:nextjs-agent-rules -->
 

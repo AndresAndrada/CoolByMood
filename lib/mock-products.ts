@@ -11,11 +11,16 @@
  * A selectable option for a product (e.g. a size or a colour).
  * `id` is a stable English identifier; `label` is Spanish customer copy.
  */
-import img from "../assests/coolbymood.jpeg";
+import img from "@/assets/coolbymood.png";
 
 export type ProductVariant = {
   id: string;
   label: string;
+  /**
+   * Optional availability. When absent the item is treated as available;
+   * this mock catalog is read-only and stock is never mutated (RD15).
+   */
+  stock?: number;
 };
 
 export type Product = {
@@ -26,6 +31,11 @@ export type Product = {
   category: string;
   price: number;
   shortDescription: string;
+  /**
+   * Optional availability. When absent the item is treated as available;
+   * this mock catalog is read-only and stock is never mutated (RD15).
+   */
+  stock?: number;
   variants?: ProductVariant[];
 };
 
@@ -40,7 +50,7 @@ export const mockProducts: Product[] = [
     shortDescription: "Algodón pesado con tu estampa favorita.",
     variants: [
       { id: "size-s", label: "S" },
-      { id: "size-m", label: "M" },
+      { id: "size-m", label: "M", stock: 3 },
       { id: "size-l", label: "L" },
       { id: "size-xl", label: "XL" },
     ],
@@ -80,6 +90,7 @@ export const mockProducts: Product[] = [
     name: "Taza de cerámica ilustrada",
     category: "Bebidas y objetos",
     price: 9800,
+    stock: 5,
     shortDescription: "Ilustración original para el mate de la mañana.",
   },
   {

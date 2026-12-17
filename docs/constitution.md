@@ -11,6 +11,7 @@ The initial goal is to validate demand, capture orders/inquiries—including per
 - **Guest Checkout:** Collection of the customer's name, phone number/contact info, and delivery address (within Córdoba), with an optional field for an email address.
 - **Order Finalization via WhatsApp + Payment via Alias:** Generation of an order summary, with a redirect to WhatsApp containing the order details; this allows for final coordination of personalization and payment via an "alias" (digital payment identifier) ​​provided during the chat.
 - **Basic Admin Panel:** Management of products, pricing (in ARS/`$`), and stock availability, as well as a view for managing incoming orders and requests.
+- **Client API Fetching via `/hooks`:** Encapsulate client-side API queries and mutations in custom hooks under `hooks/` (backing on `services/`/`lib/` for request helpers and a query/caching client or clean state handling rather than manual `fetch` inside `useEffect` in components). Keep `stores/` focused on persistent global client state (such as cart state).
 
 ## 3. Out-of-Scope (Future Versions)
 - Integrated payment gateway (e.g., Mercado Pago—reserved for future versions).
@@ -22,3 +23,4 @@ The initial goal is to validate demand, capture orders/inquiries—including per
 - **Currency:** Argentine Pesos (`ARS`).
 - **Customer email:** Always optional at checkout; never block order submission due to a missing email address.
 - **Pricing and server-side data:** Validate and calculate totals on the backend before generating the order summary.
+- **Client API Fetching via `/hooks`:** Encapsulate client-side API queries and mutations in custom hooks under `hooks/` (backed by request helpers in `services/` or `lib/` and a caching/query client or clean state handling, rather than manual `fetch` inside `useEffect` in components). Keep `stores/` focused on persistent global client state (such as cart state), and keep server-side reads/mutations in Server Components, Server Actions, or server services.

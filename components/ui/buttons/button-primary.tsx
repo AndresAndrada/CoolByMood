@@ -1,9 +1,39 @@
-import { ReactNode } from "react";
+import { type MouseEventHandler, ReactNode } from "react";
 
-export default function ButtonPrimary({ children, className }: { children: ReactNode, className?: string }) {
+type ButtonPrimaryProps = {
+  children: ReactNode;
+  className?: string;
+  disabled?: boolean;
+  type?: "button" | "submit";
+  title?: string;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+};
+
+export default function ButtonPrimary({
+  children,
+  className,
+  disabled = false,
+  type = "button",
+  title,
+  onClick,
+}: ButtonPrimaryProps) {
+  const classes = [
+    "button-primary",
+    disabled ? "disabled:cursor-not-allowed disabled:opacity-50" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <button className={`button-primary ${className}`}>
+    <button
+      type={type}
+      disabled={disabled}
+      title={title}
+      onClick={onClick}
+      className={classes}
+    >
       {children}
     </button>
-  )
+  );
 }

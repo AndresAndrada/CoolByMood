@@ -7,7 +7,7 @@ const categories = [
 
 /**
  * Presentation-only category region. It intentionally renders static,
- * non-interactive chips: filtering behavior arrives in a later increment.
+ * non-interactive badges: filtering behavior arrives in a later increment.
  */
 export function ProductFilters() {
   return (
@@ -28,9 +28,6 @@ export function ProductFilters() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-ink/60">
-          Muy pronto vas a poder filtrar el catálogo por categoría.
-        </p>
       </div>
     </section>
   );

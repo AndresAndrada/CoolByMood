@@ -3,8 +3,8 @@ import { Geist, Geist_Mono, Bricolage_Grotesque } from "next/font/google";
 
 import "./globals.css";
 
-import { Footer } from "@/components/dashboard/footer";
-import { Navbar } from "@/components/dashboard/navbar";
+import { Footer } from "@/components/ui/footer";
+import { Navbar } from "@/components/ui/navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,6 +25,10 @@ export const metadata: Metadata = {
   title: "coolbymood — personalizados en Córdoba",
   description:
     "Estampas y personalizados en Córdoba: remeras, buzos, objetos, planners y stickers. Elegí tu idea, contanos el detalle y coordinamos por WhatsApp.",
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

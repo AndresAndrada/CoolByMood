@@ -1,17 +1,21 @@
+import Image from "next/image";
+
 import { formatARS } from "@/lib/format-ars";
 import type { Product } from "@/lib/mock-products";
 
-import { PersonalizationNotes } from "./personalization-notes";
-import { VariantSelector } from "./variant-selector";
-import ButtonPrimary from "../ui/buttons/button-primary";
+import { ProductPurchasePanel } from "@/components/products/product-purchase-panel";
 
 export function ProductDetail({ product }: { product: Product }) {
-  const hasVariants = product.variants && product.variants.length > 0;
-
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
       <div>
-        <img src={product.img} alt={product.name} className="w-full h-auto rounded-xl" />
+        <Image
+          src={product.img}
+          alt={product.name}
+          width={800}
+          height={800}
+          className="h-auto w-full rounded-xl"
+        />
       </div>
       <div>
         <p className="text-sm text-ink/60">{product.category}</p>
@@ -25,19 +29,7 @@ export function ProductDetail({ product }: { product: Product }) {
           {formatARS(product.price)}
         </p>
 
-        {hasVariants && product.variants ? (
-          <div className="mt-8 border-t border-ink/10 pt-6">
-            <VariantSelector variants={product.variants} />
-          </div>
-        ) : null}
-      </div>
-
-      <div className="border border-ink/10 bg-white p-5 sm:p-6">
-        <PersonalizationNotes />
-      </div>
-
-      <div>
-        <ButtonPrimary className="bg-yellow-300 py-2 px-4 rounded-xl border border-black hover:border-gray-300 transition-colors duration-300 cursor-pointer">Comprar</ButtonPrimary>
+        <ProductPurchasePanel product={product} />
       </div>
     </div>
   );
