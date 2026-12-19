@@ -14,9 +14,9 @@ import {
  *
  * The hook owns the editable field values, Spanish field errors and the
  * locally validated customer. It reuses the shared `validateCheckoutInput`
- * schema and never calls the network: submission is wired to the server in
- * T08. The locality is fixed to `CHECKOUT_LIMITS.locality` and is not
- * user-editable.
+ * schema and never calls the network: server submission is handled by the
+ * handoff hook. The locality is fixed to `CHECKOUT_LIMITS.locality` and is
+ * not user-editable.
  */
 
 export type CheckoutField =
