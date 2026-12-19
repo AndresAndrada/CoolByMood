@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 
 import { useCartHydration, useCartStore } from "@/stores/use-cart";
-import { useVariantSelection } from "@/stores/use-variant-selection";
+import { useVariantSelection } from "@/hooks/use-variant-selection";
 import type { Product } from "@/lib/mock-products";
 import { CART_LIMITS } from "@/lib/validation/cart";
 import type { CartLine } from "@/services/cart-service";

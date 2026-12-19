@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
+import { useCheckoutHandoff } from "@/hooks/use-checkout-handoff";
 import type { CheckoutInput } from "@/lib/validation/checkout";
-import type {
-  CartLine,
-  CartValidationResult,
-} from "@/services/cart-service";
+import type { CartLine } from "@/services/cart-service";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt";
@@ -16,79 +14,6 @@ export type CheckoutHandoffProps = {
   cartLines: readonly CartLine[];
   orderTotalFormatted: string;
 };
-
-type HandoffState =
-  | { status: "idle" }
-  | { status: "pending" }
-  | {
-      status: "success";
-      whatsappUrl: string;
-      summary: CartValidationResult | null;
-      customer: CheckoutInput | null;
-    }
-  | { status: "error"; message: string; errors: string[] };
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function parseErrors(payload: unknown): string[] {
-  if (!isRecord(payload) || !Array.isArray(payload.errors)) {
-    return [];
-  }
-
-  return payload.errors
-    .filter(
-      (item): item is { message: string } =>
-        isRecord(item) && typeof item.message === "string",
-    )
-    .map((item) => item.message);
-}
-
-function parseSummary(value: unknown): CartValidationResult | null {
-  if (!isRecord(value) || typeof value.orderTotalFormatted !== "string") {
-    return null;
-  }
-
-  return value as unknown as CartValidationResult;
-}
-
-function parseCustomer(value: unknown): CheckoutInput | null {
-  if (
-    !isRecord(value) ||
-    typeof value.fullName !== "string" ||
-    typeof value.phone !== "string" ||
-    typeof value.address !== "string" ||
-    typeof value.locality !== "string"
-  ) {
-    return null;
-  }
-
-  return {
-    fullName: value.fullName,
-    phone: value.phone,
-    address: value.address,
-    locality: value.locality as CheckoutInput["locality"],
-    email: typeof value.email === "string" ? value.email : undefined,
-    deliveryNotes:
-      typeof value.deliveryNotes === "string" ? value.deliveryNotes : undefined,
-  };
-}
-
-function buildRequestBody(
-  lines: readonly CartLine[],
-  customer: CheckoutInput,
-) {
-  return {
-    lines: lines.map((line) => ({
-      productId: line.productId,
-      ...(line.variantId !== undefined ? { variantId: line.variantId } : {}),
-      quantity: line.quantity,
-      ...(line.notes !== undefined ? { notes: line.notes } : {}),
-    })),
-    customer,
-  };
-}
 
 /**
  * WhatsApp handoff (Spec 002, T08).
@@ -104,83 +29,27 @@ export function CheckoutHandoff({
   cartLines,
   orderTotalFormatted,
 }: CheckoutHandoffProps) {
-  const [state, setState] = useState<HandoffState>({ status: "idle" });
+  const { status, data, error, submit } = useCheckoutHandoff();
   const whatsappLinkRef = useRef<HTMLAnchorElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (state.status === "success") {
+    if (status === "success") {
       whatsappLinkRef.current?.focus();
-    } else if (state.status === "error") {
+    } else if (status === "error") {
       errorRef.current?.focus();
     }
-  }, [state.status]);
+  }, [status]);
 
-  async function handleConfirm() {
-    setState({ status: "pending" });
-
-    try {
-      const response = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(buildRequestBody(cartLines, customer)),
-      });
-
-      let payload: unknown = null;
-
-      try {
-        payload = await response.json();
-      } catch {
-        payload = null;
-      }
-
-      if (!response.ok) {
-        const message =
-          isRecord(payload) && typeof payload.message === "string"
-            ? payload.message
-            : "No pudimos generar el enlace de WhatsApp. Intentá de nuevo.";
-
-        setState({
-          status: "error",
-          message,
-          errors: parseErrors(payload),
-        });
-        return;
-      }
-
-      if (
-        !isRecord(payload) ||
-        typeof payload.whatsappUrl !== "string"
-      ) {
-        setState({
-          status: "error",
-          message: "No pudimos generar el enlace de WhatsApp. Intentá de nuevo.",
-          errors: [],
-        });
-        return;
-      }
-
-      setState({
-        status: "success",
-        whatsappUrl: payload.whatsappUrl,
-        summary: parseSummary(payload.summary),
-        customer: parseCustomer(payload.customer),
-      });
-    } catch {
-      setState({
-        status: "error",
-        message:
-          "No pudimos conectar con el servidor. Revisá tu conexión e intentá de nuevo.",
-        errors: [],
-      });
-    }
+  function handleConfirm() {
+    void submit(cartLines, customer);
   }
 
   const displayedCustomer =
-    state.status === "success" && state.customer ? state.customer : customer;
+    status === "success" && data?.customer ? data.customer : customer;
   const displayedTotal =
-    state.status === "success" && state.summary
-      ? state.summary.orderTotalFormatted
+    status === "success" && data?.summary
+      ? data.summary.orderTotalFormatted
       : orderTotalFormatted;
 
   return (
@@ -239,11 +108,11 @@ export function CheckoutHandoff({
         </span>
       </div>
 
-      {state.status === "success" ? (
+      {status === "success" && data ? (
         <div className="mt-5" role="status">
           <a
             ref={whatsappLinkRef}
-            href={state.whatsappUrl}
+            href={data.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex min-h-11 w-full items-center justify-center border border-cobalt bg-cobalt px-5 text-sm font-medium text-white transition-colors hover:bg-cobalt/90 sm:w-auto ${focusRing}`}
@@ -258,7 +127,7 @@ export function CheckoutHandoff({
             Si el enlace no se abre, volvé a tocar «Abrir WhatsApp».
           </p>
         </div>
-      ) : state.status === "error" ? (
+      ) : status === "error" && error ? (
         <div
           ref={errorRef}
           tabIndex={-1}
@@ -266,12 +135,12 @@ export function CheckoutHandoff({
           className={`mt-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt`}
         >
           <p className="text-sm leading-relaxed text-red-700">
-            {state.message}
+            {error.message}
           </p>
-          {state.errors.length > 0 ? (
+          {error.errors.length > 0 ? (
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-red-700">
-              {state.errors.map((error, index) => (
-                <li key={index}>{error}</li>
+              {error.errors.map((item, index) => (
+                <li key={index}>{item.message}</li>
               ))}
             </ul>
           ) : null}
@@ -287,10 +156,10 @@ export function CheckoutHandoff({
         <button
           type="button"
           onClick={handleConfirm}
-          disabled={state.status === "pending"}
+          disabled={status === "pending"}
           className={`mt-5 inline-flex min-h-11 w-full items-center justify-center border border-cobalt bg-cobalt px-5 text-sm font-medium text-white transition-colors hover:bg-cobalt/90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto ${focusRing}`}
         >
-          {state.status === "pending" ? "Generando enlace…" : "Confirmar y continuar por WhatsApp"}
+          {status === "pending" ? "Generando enlace…" : "Confirmar y continuar por WhatsApp"}
         </button>
       )}
     </section>
