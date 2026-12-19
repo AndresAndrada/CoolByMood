@@ -14,7 +14,7 @@ import {
 } from "@/services/cart-service";
 import { serializeCartLines } from "@/services/cartApiService";
 import type { ApiErrorState } from "@/services/httpService";
-import { useCartStore } from "@/stores/use-cart";
+import { useCartStore } from "@/stores/cart-store/cart-store";
 
 const GENERIC_ERROR_MESSAGE =
   "No pudimos actualizar el carrito. Revisá tu conexión e intentá de nuevo.";

@@ -19,7 +19,7 @@ export default function ButtonPrimary({
 }: ButtonPrimaryProps) {
   const classes = [
     "button-primary",
-    disabled ? "disabled:cursor-not-allowed disabled:opacity-50" : "",
+    disabled ? "disabled:cursor-not-allowed disabled:opacity-50" : "cursor-pointer",
     className,
   ]
     .filter(Boolean)
