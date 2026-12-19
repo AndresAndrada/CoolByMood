@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { useCartStore } from "@/stores/use-cart";
+import { useCartStore } from "@/stores/cart-store/cart-store";
 
 /**
  * Reads the persistent cart store and hydrates it once after mount.

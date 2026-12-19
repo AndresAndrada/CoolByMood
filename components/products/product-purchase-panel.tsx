@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 
 import { useCart } from "@/hooks/use-cart";
 import { useVariantSelection } from "@/hooks/use-variant-selection";
-import { useCartStore } from "@/stores/use-cart";
+import { useCartStore } from "@/stores/cart-store/cart-store";
 import type { Product } from "@/lib/mock-products";
 import { CART_LIMITS } from "@/lib/validation/cart";
 import type { CartLine } from "@/services/cart-service";

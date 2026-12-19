@@ -1,20 +1,27 @@
+"use client"
+
 import Image from "next/image";
 import Link from "next/link";
 
 import img from "@/assets/coolbymood.png";
 import { CartLink } from "@/components/ui/cart-link";
+import { useAuth } from "@/hooks/useAuth";
 
-const navLinks = [
-  { href: "/", label: "Inicio" },
-  { href: "/products", label: "Productos" },
-  { href: "/about-us", label: "Nosotros" },
-  { href: "/sign-in", label: "Iniciar sesión" },
-] as const;
 
 const focusRing =
   "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt";
 
 export function Navbar() {
+  const { user, logout } = useAuth();
+  
+  const navLinks = [
+  { href: "/", label: "Inicio" },
+  { href: "/products", label: "Productos" },
+  { href: "/about-us", label: "Nosotros" },
+  user ? { href: "/profile", label: "Mi perfil" } : { href: "/auth/sign-in", label: "Iniciar sesión" },
+  ...(user?.role === "admin" ? [{ href: "/admin", label: "Administración" }] : []),
+] as const;
+
   return (
     <header className="border-b border-ink/10 bg-paper">
       <nav
@@ -48,6 +55,7 @@ export function Navbar() {
           <li>
             <CartLink />
           </li>
+          {user && <li><button onClick={logout} className={focusRing}>Cerrar sesión</button></li>}
         </ul>
       </nav>
     </header>

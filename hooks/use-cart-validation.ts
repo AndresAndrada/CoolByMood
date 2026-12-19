@@ -8,7 +8,7 @@ import {
   validateCartLines,
 } from "@/services/cartApiService";
 import type { ApiErrorState } from "@/services/httpService";
-import { useCartStore } from "@/stores/use-cart";
+import { useCartStore } from "@/stores/cart-store/cart-store";
 
 /**
  * Client lifecycle for validating the tab cart against `/api/cart/validate`.
