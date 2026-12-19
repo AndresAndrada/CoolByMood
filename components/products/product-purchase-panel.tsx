@@ -2,8 +2,9 @@
 
 import { useId, useState } from "react";
 
-import { useCartHydration, useCartStore } from "@/stores/use-cart";
+import { useCart } from "@/hooks/use-cart";
 import { useVariantSelection } from "@/hooks/use-variant-selection";
+import { useCartStore } from "@/stores/use-cart";
 import type { Product } from "@/lib/mock-products";
 import { CART_LIMITS } from "@/lib/validation/cart";
 import type { CartLine } from "@/services/cart-service";
@@ -29,8 +30,7 @@ export function ProductPurchasePanel({
   const variants = product.variants ?? [];
   const hasVariants = variants.length > 0;
   const { selectedVariantId, selectVariant } = useVariantSelection(variants);
-  const hasHydrated = useCartHydration();
-  const notice = useCartStore((state) => state.notice);
+  const { hasHydrated, notice } = useCart();
 
   const [quantity, setQuantity] = useState(1);
   const [notes, setNotes] = useState("");

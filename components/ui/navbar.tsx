@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 
 import img from "@/assets/coolbymood.png";
+import { CartLink } from "@/components/ui/cart-link";
 
 const navLinks = [
   { href: "/", label: "Inicio" },
   { href: "/products", label: "Productos" },
   { href: "/about-us", label: "Nosotros" },
-  { href: "/cart", label: "Carrito" },
+  { href: "/sign-in", label: "Iniciar sesión" },
 ] as const;
 
 const focusRing =
@@ -41,14 +42,12 @@ export function Navbar() {
                 className={`transition-colors hover:text-ink ${focusRing}`}
               >
                 {link.label}
-                {link.href === "/cart" && (
-                  <span className="bg-cobalt text-paper px-2 rounded-full ml-2">
-                    {/* {cartCount} */}
-                  </span>
-                )}
               </Link>
             </li>
           ))}
+          <li>
+            <CartLink />
+          </li>
         </ul>
       </nav>
     </header>

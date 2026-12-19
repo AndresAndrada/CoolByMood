@@ -2,13 +2,13 @@
 
 import { useCallback, useState } from "react";
 
-import type { ApiErrorState } from "@/lib/api-client";
 import type { CheckoutInput } from "@/lib/validation/checkout";
 import type { CartLine } from "@/services/cart-service";
 import {
   requestCheckoutHandoff,
   type CheckoutHandoffSuccess,
-} from "@/services/checkout-api";
+} from "@/services/checkoutApiService";
+import type { ApiErrorState } from "@/services/httpService";
 
 /**
  * Client lifecycle for the `/api/checkout` WhatsApp handoff request.
@@ -20,6 +20,7 @@ export type UseCheckoutHandoffResult = {
   status: "idle" | "pending" | "success" | "error";
   data: CheckoutHandoffSuccess | null;
   error: ApiErrorState | null;
+  isLoading: boolean;
   submit: (lines: readonly CartLine[], customer: CheckoutInput) => Promise<void>;
   reset: () => void;
 };
@@ -57,6 +58,7 @@ export function useCheckoutHandoff(): UseCheckoutHandoffResult {
     status: state.status,
     data: state.status === "success" ? state.data : null,
     error: state.status === "error" ? state.error : null,
+    isLoading: state.status === "pending",
     submit,
     reset,
   };
