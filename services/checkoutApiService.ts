@@ -6,7 +6,7 @@ import {
   parseApiErrorState,
   postJson,
   type ApiErrorState,
-} from "@/lib/api-client";
+} from "@/services/httpService";
 import type { CheckoutInput } from "@/lib/validation/checkout";
 import type {
   CartLine,

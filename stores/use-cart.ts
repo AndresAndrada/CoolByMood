@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { create } from "zustand";
 import {
   createJSONStorage,
@@ -11,6 +10,7 @@ import {
 import { CART_LIMITS } from "@/lib/validation/cart";
 import {
   CART_STORAGE_VERSION,
+  cartLineKey,
   normalizeCart,
   readVersionedCart,
   wrapVersionedCart,
@@ -145,20 +145,6 @@ export type CartStoreState = {
   setNotice: (notice: string | null) => void;
   markHydrated: () => void;
 };
-
-/**
- * Collision-safe identity for a cart line. Lines merge only when product,
- * variant and notes all match (RD19).
- */
-export function cartLineKey(
-  line: Pick<CartLine, "productId" | "variantId" | "notes">,
-): string {
-  return JSON.stringify([
-    line.productId,
-    line.variantId ?? "",
-    line.notes ?? "",
-  ]);
-}
 
 function normalizeLine(line: CartLine): CartLine | null {
   if (!Number.isInteger(line.productId) || line.productId <= 0) {
@@ -298,40 +284,3 @@ export const useCartStore = create<CartStoreState>()(
     },
   ),
 );
-
-/**
- * Module-level in-flight guard so multiple consumers mount a single
- * rehydration and cannot overwrite a line added after hydration.
- */
-let hydrationInFlight = false;
-
-/**
- * Hydrates the cart once the consumer is mounted. Returns `hasHydrated` so
- * callers can render a neutral shell until the tab storage has been read.
- * Rehydration only runs while the store is not hydrated yet.
- */
-export function useCartHydration(): boolean {
-  const hasHydrated = useCartStore((state) => state.hasHydrated);
-
-  useEffect(() => {
-    if (hasHydrated || hydrationInFlight) {
-      return;
-    }
-
-    hydrationInFlight = true;
-
-    try {
-      Promise.resolve(useCartStore.persist.rehydrate())
-        .catch(() => {
-          // A failed read leaves the neutral empty cart in place.
-        })
-        .finally(() => {
-          hydrationInFlight = false;
-        });
-    } catch {
-      hydrationInFlight = false;
-    }
-  }, [hasHydrated]);
-
-  return hasHydrated;
-}

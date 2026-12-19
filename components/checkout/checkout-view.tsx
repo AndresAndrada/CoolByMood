@@ -5,10 +5,10 @@ import Link from "next/link";
 import { CheckoutForm } from "@/components/checkout/checkout-form";
 import { CheckoutHandoff } from "@/components/checkout/checkout-handoff";
 import { CheckoutOrderReview } from "@/components/checkout/checkout-order-review";
+import { useCart } from "@/hooks/use-cart";
 import { useCartValidation } from "@/hooks/use-cart-validation";
 import { useCheckout } from "@/hooks/use-checkout";
-import type { ApiErrorState } from "@/lib/api-client";
-import { useCartHydration, useCartStore } from "@/stores/use-cart";
+import type { ApiErrorState } from "@/services/httpService";
 
 const GENERIC_ERROR_MESSAGE =
   "No pudimos validar tu pedido. Revisá tu conexión e intentá de nuevo.";
@@ -129,9 +129,7 @@ function CheckoutErrorPanel({
  * `/api/checkout` is handled by the WhatsApp handoff panel.
  */
 export function CheckoutView() {
-  const hasHydrated = useCartHydration();
-  const lines = useCartStore((state) => state.lines);
-  const notice = useCartStore((state) => state.notice);
+  const { hasHydrated, lines, notice } = useCart();
   const checkout = useCheckout();
   const { result, error, isRefreshing, retry } = useCartValidation({
     hasHydrated,

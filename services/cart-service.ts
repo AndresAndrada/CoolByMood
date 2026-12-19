@@ -31,6 +31,20 @@ export type CartLine = {
   notes?: string;
 };
 
+/**
+ * Collision-safe identity for a cart line. Lines merge only when product,
+ * variant and notes all match (RD19).
+ */
+export function cartLineKey(
+  line: Pick<CartLine, "productId" | "variantId" | "notes">,
+): string {
+  return JSON.stringify([
+    line.productId,
+    line.variantId ?? "",
+    line.notes ?? "",
+  ]);
+}
+
 export type CartLimits = {
   maxLines: number;
   maxLineNotes: number;

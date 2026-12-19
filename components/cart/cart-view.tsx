@@ -6,11 +6,15 @@ import { CartEmptyState } from "@/components/cart/cart-empty-state";
 import { CartLineCard } from "@/components/cart/cart-line";
 import { CartTotals } from "@/components/cart/cart-totals";
 import { ClearCartConfirmation } from "@/components/cart/clear-cart-confirmation";
+import { useCart } from "@/hooks/use-cart";
 import { useCartValidation } from "@/hooks/use-cart-validation";
-import type { ApiErrorState } from "@/lib/api-client";
-import { serializeCartLines } from "@/services/cart-validation-api";
-import type { CartLineValidationResult } from "@/services/cart-service";
-import { cartLineKey, useCartHydration, useCartStore } from "@/stores/use-cart";
+import {
+  cartLineKey,
+  type CartLineValidationResult,
+} from "@/services/cart-service";
+import { serializeCartLines } from "@/services/cartApiService";
+import type { ApiErrorState } from "@/services/httpService";
+import { useCartStore } from "@/stores/use-cart";
 
 const GENERIC_ERROR_MESSAGE =
   "No pudimos actualizar el carrito. Revisá tu conexión e intentá de nuevo.";
@@ -67,9 +71,7 @@ function CartErrorPanel({
 }
 
 export function CartView() {
-  const hasHydrated = useCartHydration();
-  const lines = useCartStore((state) => state.lines);
-  const notice = useCartStore((state) => state.notice);
+  const { hasHydrated, lines, notice } = useCart();
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const removeLine = useCartStore((state) => state.removeLine);
   const clearCart = useCartStore((state) => state.clearCart);

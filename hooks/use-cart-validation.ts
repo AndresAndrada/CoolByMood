@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { ApiErrorState } from "@/lib/api-client";
+import type { CartValidationResult } from "@/services/cart-service";
 import {
   serializeCartLines,
   validateCartLines,
-} from "@/services/cart-validation-api";
-import type { CartValidationResult } from "@/services/cart-service";
+} from "@/services/cartApiService";
+import type { ApiErrorState } from "@/services/httpService";
 import { useCartStore } from "@/stores/use-cart";
 
 /**
@@ -28,6 +28,7 @@ export type UseCartValidationResult = {
   validatedSignature: string | null;
   error: ApiErrorState | null;
   isRefreshing: boolean;
+  isLoading: boolean;
   retry: () => void;
   clearError: () => void;
   reset: () => void;
@@ -117,7 +118,6 @@ export function useCartValidation(
     setValidatedSignature(null);
     setError(outcome.error);
   }, []);
-  console.log("🚀 ~ useCartValidation ~ applyValidationOutcome:", applyValidationOutcome)
 
   const handleFocusRefresh = useCallback(() => {
     if (useCartStore.getState().lines.length === 0) {
@@ -197,11 +197,16 @@ export function useCartValidation(
     };
   }, [cancelInFlight]);
 
+  const isLoading =
+    isRefreshing ||
+    (hasHydrated && lines.length > 0 && result === null && error === null);
+
   return {
     result,
     validatedSignature,
     error,
     isRefreshing,
+    isLoading,
     retry,
     clearError,
     reset,
