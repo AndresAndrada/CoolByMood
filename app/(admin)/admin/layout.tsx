@@ -13,7 +13,7 @@ async function AdminAccess({ children }: { children: ReactNode }) {
   if (user.role !== "admin") redirect("/profile");
   const users = Array.from(authMock.users.values(), ({ id, name, role }) => ({ id, name, role }));
   const products = mockProducts.map(({ id, name, price }) => ({ id, name, price }));
-  return <AdminSidebar data={{ users, products }}>{children}</AdminSidebar>;
+  return <AdminSidebar ownerId={user.id} data={{ users, products }}>{children}</AdminSidebar>;
 }
 
 export default function AdminLayout({ children }: { children: ReactNode }) {

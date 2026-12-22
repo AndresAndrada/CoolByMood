@@ -1,15 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { useAuth } from "@/hooks/useAuth";
-import type { Profile } from "@/types/auth";
+import { useRouter } from "next/navigation";
+import { useAuth, useProtectedAccess } from "@/hooks/useAuth";
+import type { AuthUser, Profile } from "@/types/auth";
 
 const fields = [
   ["name", "Nombre", "text", "name"], ["phone", "Teléfono", "tel", "tel"],
   ["address", "Dirección", "text", "street-address"], ["email", "Correo electrónico (opcional)", "email", "email"],
 ] as const;
 
-export function ProfileForm({ user }: { user: Profile }) {
+export function ProfileForm({ user }: { user: AuthUser }) {
+  const matches = useProtectedAccess(user);
+  return matches ? <VerifiedForm user={user} /> : null;
+}
+
+function VerifiedForm({ user }: { user: AuthUser }) {
+  const router = useRouter();
   const { saveProfile } = useAuth();
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -21,8 +28,9 @@ export function ProfileForm({ user }: { user: Profile }) {
       const value = (key: keyof Profile) => String(data.get(key) ?? "");
       setBusy(true); setStatus("");
       try {
-        const result = await saveProfile({ name: value("name"), phone: value("phone"), address: value("address"), email: value("email") });
+        const result = await saveProfile({ name: value("name"), phone: value("phone"), address: value("address"), email: value("email") }, user.id);
         setStatus(result.ok ? "Guardamos tus datos." : result.message);
+        if (result.ok) router.refresh();
       } catch { setStatus("No pudimos guardar tus datos. Volvé a intentar."); }
       finally { setBusy(false); }
     }}>
