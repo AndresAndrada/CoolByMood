@@ -50,7 +50,7 @@ function StickerCluster() {
       <span className="-rotate-6 border-2 border-ink bg-sun px-3 py-6 text-center font-display text-lg font-semibold text-ink shadow-[4px_4px_0_0_var(--ink)] hover:rotate-3 transition duration-300 cursor-default">
         remeras
       </span>
-      <span className="rotate-4 border-2 border-ink bg-pink px-3 py-6 text-center font-display text-lg font-semibold text-ink shadow-[4px_4px_0_0_var(--ink)] hover:rotate-[-2deg] transition duration-300">
+      <span className="rotate-4 border-2 border-ink bg-red-600 px-3 py-6 text-center font-display text-lg font-semibold text-white shadow-[4px_4px_0_0_var(--ink)] hover:rotate-[-2deg] transition duration-300">
         stickers
       </span>
       <span className="rotate-2 border-2 border-ink bg-paper px-3 py-6 text-center font-display text-lg font-semibold text-ink shadow-[4px_4px_0_0_var(--ink)] hover:rotate-[-2deg] transition duration-300">

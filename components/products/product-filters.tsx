@@ -22,7 +22,7 @@ export function ProductFilters() {
         <ul className="mt-4 flex flex-wrap gap-2">
           {categories.map((category) => (
             <li key={category}>
-              <span className="inline-flex border border-ink/15 bg-paper px-3 py-1 text-sm text-ink/80">
+              <span className="inline-flex border border-ink/15 bg-paper px-3 py-1 text-sm text-ink/80 cursor-pointer hover:bg-ink/10">
                 {category}
               </span>
             </li>

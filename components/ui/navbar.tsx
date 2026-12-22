@@ -2,25 +2,34 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 
 import img from "@/assets/coolbymood.png";
 import { CartLink } from "@/components/ui/cart-link";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth, useSessionLifecycle } from "@/hooks/useAuth";
+import { isActivePath } from "@/lib/navigation";
+import { RiAdminFill } from "react-icons/ri";
 
 
 const focusRing =
   "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt";
 
+type NavLink = { href: string; label: ReactNode; exact: boolean; ariaLabel?: string };
+
 export function Navbar() {
-  const { user, logout } = useAuth();
-  
-  const navLinks = [
-  { href: "/", label: "Inicio" },
-  { href: "/products", label: "Productos" },
-  { href: "/about-us", label: "Nosotros" },
-  user ? { href: "/profile", label: "Mi perfil" } : { href: "/auth/sign-in", label: "Iniciar sesión" },
-  ...(user?.role === "admin" ? [{ href: "/admin", label: "Administración" }] : []),
-] as const;
+  useSessionLifecycle();
+  const { user, logout, status, retry } = useAuth();
+  const pathname = usePathname();
+
+  const navLinks: NavLink[] = [
+  { href: "/", label: "Inicio", exact: true },
+  { href: "/products", label: "Productos", exact: false },
+  { href: "/about-us", label: "Nosotros", exact: true },
+  ...(user ? [{ href: "/profile", label: "Mi perfil", exact: true }] : []),
+  ...(status === "signed-out" ? [{ href: "/auth/sign-in", label: "Iniciar sesión", exact: true }] : []),
+  ...(user?.role === "admin" ? [{ href: "/admin", label: <RiAdminFill size={20} aria-hidden="true" />, exact: false, ariaLabel: "Administración" }] : []),
+];
 
   return (
     <header className="border-b border-ink/10 bg-paper">
@@ -42,22 +51,34 @@ export function Navbar() {
           />
         </Link>
         <ul className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm text-ink/80">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={`transition-colors hover:text-ink ${focusRing}`}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const active = isActivePath(pathname, link.href, link.exact);
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-label={link.ariaLabel}
+                  aria-current={active ? (pathname === link.href ? "page" : "true") : undefined}
+                  className={`transition-colors ${active ? "text-amber-700" : "hover:text-ink"} ${focusRing}`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
+          {status === "checking" && <li role="status">Verificando sesión…</li>}
           <li>
             <CartLink />
           </li>
           {user && <li><button onClick={logout} className={focusRing}>Cerrar sesión</button></li>}
         </ul>
       </nav>
+      {status === "unavailable" && (
+        <div role="alert" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 px-4 pb-2 text-sm sm:px-6">
+          No pudimos verificar tu sesión.
+          <button onClick={retry} className={`min-h-11 font-semibold text-cobalt underline ${focusRing}`}>Reintentar</button>
+        </div>
+      )}
     </header>
   );
 }

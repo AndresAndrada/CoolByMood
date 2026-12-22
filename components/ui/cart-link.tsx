@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FaCartPlus } from "react-icons/fa6";
 
 import { useCart } from "@/hooks/use-cart";
 
@@ -23,7 +24,7 @@ export function CartLink() {
       aria-label={label}
       className={`transition-colors hover:text-ink ${focusRing}`}
     >
-      Carrito
+      <FaCartPlus size={20} />
       {count > 0 ? (
         <span
           aria-hidden="true"
