@@ -1,6 +1,6 @@
 # Implementation Plan — Spec 002 (Cart & Guest Checkout with WhatsApp Handoff)
 
-- **Status:** Ready for QA review
+- **Status:** T00–T10 verified; RF-025 approved for implementation (T11 pending).
 - **Source:** `spec/002-cart-and-guest-checkout/spec.md`
 - **Approach:** A small vertical slice over the existing mock catalog: add-to-cart on the PDP, a tab-scoped zustand cart, a guest checkout form, and a server-validated WhatsApp handoff. No database, no order persistence, no payment gateway.
 - **Package manager:** `npm` (commands are `npm run ...`; **no dependency install, upgrade or removal**).
@@ -261,3 +261,12 @@ Both endpoints are stateless JSON `POST` handlers. No cookies, no server session
 - **Request-body cap:** public POST handlers reject bodies over ~50 KB safely with a Spanish client error (RD32).
 - **External link safety:** the WhatsApp action uses `rel="noopener noreferrer"` (RF-019).
 - **Copy discipline:** all new customer-facing text, including API error messages and the WhatsApp message, is Spanish (Argentina); code and contracts stay English.
+
+## 9. RF-025 — PDP add-to-cart feedback (T11, approved option A)
+
+- **`components/products/product-purchase-panel.tsx` (RF-025, preserving RF-002):** Check hydration, notes length and the current Zustand loading flag before starting. Acquire the lock immediately through `useUiStore`, schedule its release after 500 ms and call the existing synchronous `addLine` once with the current selection. Ignore repeat activations while locked. Release on the same schedule for success, cart rejection or exception; normal validation still governs availability.
+- **Independent confirmation (RF-025):** Keep two timer handles in panel refs. Cancel the previous confirmation on each accepted attempt. On success show the Spanish confirmation immediately for a fresh 3,000 ms; on a cart notice or exception clear success and show the Spanish error in the existing live region. On unmount or product change cancel both timers, clear stale feedback and release the panel's lock. Remove panel debug logging.
+- **`components/ui/buttons/button-primary.tsx` (RF-025):** Remove debug logging and unused imports. Center the existing `Loader` without a trailing margin, retain an accessible button name while loading and preserve `disabled || loading` and normal children when idle.
+- **Decision:** Immediate release in `finally` can prevent a visible frame; sharing the confirmation timer would block valid repeat purchases for 3 seconds. Neither is used. No delayed cart mutation, new pure or date-dependent logic, dependencies, API calls, or changes to `Loader` or either Zustand store.
+- **Verification:** Run the existing `node --test` suite via `npm test` for cart regressions. Check timing, rendering, errors and cleanup in the browser using the T11 criteria; domain tests alone cannot verify a visible spinner.
+- **T11 accessibility and shared-button QA:** With a screen reader, verify two identical consecutive successes produce two distinct announcements, one per valid add. In guest checkout, verify `ButtonPrimary` retains the “Revisar pedido” label, follows checkout refresh availability and submits a valid form once for review without inheriting PDP loading state.

@@ -22,7 +22,7 @@ export function CartLink() {
     <Link
       href="/cart"
       aria-label={label}
-      className={`transition-colors hover:text-ink ${focusRing}`}
+      className={`transition-colors hover:text-ink ${focusRing} flex`}
     >
       <FaCartPlus size={20} />
       {count > 0 ? (

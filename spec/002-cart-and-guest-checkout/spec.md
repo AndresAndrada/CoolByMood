@@ -275,6 +275,15 @@ Requirements use **EARS** phrasing where natural, plus Given/When/Then or checkl
 - [ ] Tests cover success paths and error paths (unknown product/variant, invalid quantity, empty cart, optional email present/absent/invalid, invalid checkout fields, oversized message/cart).
 - [ ] Writing and running these tests is scheduled as tasks in `tasks.md`, not claimed as done here.
 
+#### RF-025 — PDP add-to-cart feedback
+**When** a visitor makes a valid click on the PDP add-to-cart button, **the** app **shall** show the `Loader` inside the button and disable it for 500 ms to prevent duplicate additions.
+**Acceptance criteria**
+- [ ] Each valid click triggers exactly one add attempt. Further activations during the 500 ms interval are ignored, not queued.
+- [ ] After 500 ms, the button hides the `Loader`, restores its label and resumes its normal enabled or disabled state on both success and error.
+- [ ] On success, the Spanish confirmation appears for 3 seconds independently of the `Loader`. Each new success restarts the full confirmation interval without extending the button lock.
+- [ ] On error, the app clears any previous confirmation and shows the Spanish error instead.
+- [ ] When the purchase panel unmounts, no pending `Loader` or confirmation timers remain and no loading state carries over to another product.
+
 ### 2.6 Non-Functional Requirements
 
 #### RNF-001 — Build, type and lint integrity

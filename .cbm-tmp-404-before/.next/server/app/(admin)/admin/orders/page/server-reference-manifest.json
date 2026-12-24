@@ -1,0 +1,45 @@
+{
+  "node": {
+    "0038b5b0aa1eea9e3c71596c368c966c912d496ef0": {
+      "workers": {
+        "app/(admin)/admin/orders/page": {
+          "moduleId": 68502,
+          "async": false
+        }
+      },
+      "exportedName": "currentUser",
+      "filename": ".cbm-tmp-404-before/services/authService.ts"
+    },
+    "604a5a44437260f6fcc4e239c07031d671ef48b926": {
+      "workers": {
+        "app/(admin)/admin/orders/page": {
+          "moduleId": 68502,
+          "async": false
+        }
+      },
+      "exportedName": "signIn",
+      "filename": ".cbm-tmp-404-before/services/authService.ts"
+    },
+    "0029da9ed4fa2f7557bfdade7858971ee1f465e896": {
+      "workers": {
+        "app/(admin)/admin/orders/page": {
+          "moduleId": 68502,
+          "async": false
+        }
+      },
+      "exportedName": "signOut",
+      "filename": ".cbm-tmp-404-before/services/authService.ts"
+    },
+    "60c49bf1efa58251cc4a8d2e3ea562a8140a66170d": {
+      "workers": {
+        "app/(admin)/admin/orders/page": {
+          "moduleId": 68502,
+          "async": false
+        }
+      },
+      "exportedName": "saveProfile",
+      "filename": ".cbm-tmp-404-before/services/authService.ts"
+    }
+  },
+  "edge": {}
+}

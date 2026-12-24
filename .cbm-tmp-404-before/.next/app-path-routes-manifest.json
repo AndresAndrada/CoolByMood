@@ -1,0 +1,21 @@
+{
+  "/(admin)/admin/orders/page": "/admin/orders",
+  "/(admin)/admin/page": "/admin",
+  "/(admin)/admin/products/page": "/admin/products",
+  "/(admin)/admin/roles/page": "/admin/roles",
+  "/(admin)/admin/users/page": "/admin/users",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about-us/page": "/about-us",
+  "/api/cart/validate/route": "/api/cart/validate",
+  "/api/checkout/route": "/api/checkout",
+  "/auth/sign-in/page": "/auth/sign-in",
+  "/auth/sign-up/page": "/auth/sign-up",
+  "/cart/page": "/cart",
+  "/checkout/page": "/checkout",
+  "/icon.png/route": "/icon.png",
+  "/page": "/",
+  "/products/[slug]/page": "/products/[slug]",
+  "/products/page": "/products",
+  "/profile/page": "/profile"
+}

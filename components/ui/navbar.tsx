@@ -10,7 +10,8 @@ import { CartLink } from "@/components/ui/cart-link";
 import { useAuth, useSessionLifecycle } from "@/hooks/useAuth";
 import { isActivePath } from "@/lib/navigation";
 import { RiAdminFill } from "react-icons/ri";
-
+import { IoLogIn } from "react-icons/io5";
+import { IoLogOut } from "react-icons/io5";
 
 const focusRing =
   "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt";
@@ -27,7 +28,7 @@ export function Navbar() {
   { href: "/products", label: "Productos", exact: false },
   { href: "/about-us", label: "Nosotros", exact: true },
   ...(user ? [{ href: "/profile", label: "Mi perfil", exact: true }] : []),
-  ...(status === "signed-out" ? [{ href: "/auth/sign-in", label: "Iniciar sesión", exact: true }] : []),
+  ...(status === "signed-out" ? [{ href: "/auth/sign-in", label: <IoLogIn size={20} aria-hidden="true" />, exact: true, ariaLabel: "Iniciar sesión" }] : []),
   ...(user?.role === "admin" ? [{ href: "/admin", label: <RiAdminFill size={20} aria-hidden="true" />, exact: false, ariaLabel: "Administración" }] : []),
 ];
 
@@ -70,7 +71,7 @@ export function Navbar() {
           <li>
             <CartLink />
           </li>
-          {user && <li><button onClick={logout} className={focusRing}>Cerrar sesión</button></li>}
+          {user && <li><button aria-label="Cerrar sesión" onClick={logout} className={focusRing}><IoLogOut size={20} aria-hidden="true" /></button></li>}
         </ul>
       </nav>
       {status === "unavailable" && (

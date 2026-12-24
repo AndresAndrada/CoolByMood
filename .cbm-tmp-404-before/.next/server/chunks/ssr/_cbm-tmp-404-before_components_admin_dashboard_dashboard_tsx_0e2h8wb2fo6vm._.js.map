@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../.cbm-tmp-404-before/components/admin/dashboard/dashboard.tsx"],"sourcesContent":["\"use client\";\n\nimport { useAdminDashboard } from \"@/hooks/useAdminDashboard\";\n\nexport default function Dashboard() {\n  const { users, products } = useAdminDashboard();\n  return <section><h1 className=\"font-display text-4xl\">Estadísticas</h1>\n    <dl className=\"mt-6 grid grid-cols-2 gap-4\">\n      <div><dt>Usuarios registrados</dt><dd className=\"text-3xl\">{users.length}</dd></div>\n      <div><dt>Productos en catálogo</dt><dd className=\"text-3xl\">{products.length}</dd></div>\n    </dl>\n  </section>;\n}\n"],"names":["Dashboard","users","products","className","length"],"mappings":"iBAEA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,GAAM,OAAEC,CAAK,UAAEC,CAAQ,CAAE,CAAG,CAAA,EAAA,EAAA,CAAiB,IAC7C,MAAO,CAAA,EAAA,EAAA,IAAA,EAAC,UAAA,WAAQ,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGC,UAAU,iCAAwB,iBACpD,CAAA,EAAA,EAAA,IAAA,EAAC,KAAA,CAAGA,UAAU,wCACZ,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,WAAI,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,UAAG,yBAAyB,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGA,UAAU,oBAAYF,EAAMG,MAAM,MACxE,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,WAAI,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,UAAG,0BAA0B,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGD,UAAU,oBAAYD,EAASE,MAAM,WAGlF"}},
+    {"offset": {"line": 0, "column": 598}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

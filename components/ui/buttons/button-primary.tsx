@@ -1,4 +1,5 @@
-import { type MouseEventHandler, ReactNode } from "react";
+import type { MouseEventHandler, ReactNode } from "react";
+import { Loader } from "@/components/ui/loader";
 
 type ButtonPrimaryProps = {
   children: ReactNode;
@@ -7,6 +8,7 @@ type ButtonPrimaryProps = {
   type?: "button" | "submit";
   title?: string;
   onClick?: MouseEventHandler<HTMLButtonElement>;
+  loading?: boolean;
 };
 
 export default function ButtonPrimary({
@@ -16,10 +18,11 @@ export default function ButtonPrimary({
   type = "button",
   title,
   onClick,
+  loading = false,
 }: ButtonPrimaryProps) {
   const classes = [
     "button-primary",
-    disabled ? "disabled:cursor-not-allowed disabled:opacity-50" : "cursor-pointer",
+    disabled || loading ? "disabled:cursor-not-allowed disabled:opacity-50" : "cursor-pointer",
     className,
   ]
     .filter(Boolean)
@@ -28,12 +31,17 @@ export default function ButtonPrimary({
   return (
     <button
       type={type}
-      disabled={disabled}
+      disabled={disabled || loading}
       title={title}
       onClick={onClick}
-      className={classes}
+      className={`${classes} inline-flex w-full items-center justify-center border border-cobalt bg-cobalt px-5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt sm:w-auto`}
     >
-      {children}
+      {loading ? (
+        <>
+          <span className="sr-only">{children}</span>
+          <Loader className="size-5 motion-reduce:animate-none" />
+        </>
+      ) : children}
     </button>
   );
 }

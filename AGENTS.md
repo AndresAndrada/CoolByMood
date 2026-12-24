@@ -23,6 +23,12 @@ Language: English for codebase, API contracts, database schemas, and technical d
 - Never trust prices, totals, or stock values sent from the client; compute and validate authoritative values on the server.
 - Keep customer email optional in checkout; never require it as a mandatory field in the MVP.
 
+## QA & Process Execution Rules
+- Never launch detached or background `next dev` / `next start` servers (`Start-Process`, `&`, `nohup`) inside a QA verification command.
+- Always run port/health checks with a short, explicit timeout and fail fast.
+- Read `*.err` (and relevant `*.log` tails) immediately after a check fails or completes; do not leave sessions waiting on background handles.
+- Clean up any test PIDs or temporary listeners before finishing the task.
+
 #### Commands
 - `pnpm run dev` — Run local development server (http://localhost:3000)
 - `pnpm run build` — Verify production build and TypeScript compilation
@@ -49,11 +55,12 @@ Language: English for codebase, API contracts, database schemas, and technical d
 - `types/` — TypeScript type definitions for common entities (e.g., `Product`, `ProductVariant`, `Order`, `OrderItem`)
 - `migrations/` — Sequelize database migrations
 - `seeders/` — Initial catalog seed data (textiles, sublimation items, stickers)
-
+|
 ## Verification
 - After each change, run build/typecheck/lint checks and verify affected flows in the browser (check UI layout, network requests, and console errors).
 - Test key MVP journeys: browsing categories/items, adding customization notes, updating cart, submitting guest checkout (with and without optional email), and generating the WhatsApp link with accurate ARS totals.
 - Verify all customer-facing texts are clear and natural in Spanish.
+- Identify and remove any folders and files created or copied during each deployment that are not necessary for the optimal functioning of the project and repository.
 
 ## Core Business Rules & Constraints
 1. **MVP Scope Discipline:** Focus strictly on catalog, customization notes, cart, guest checkout with WhatsApp handoff, and basic admin. Defer Mercado Pago and physical store pickup to future phases.

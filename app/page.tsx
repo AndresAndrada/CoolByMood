@@ -3,6 +3,8 @@ import { Hero } from "@/components/dashboard/hero";
 import { mockProducts } from "@/lib/mock-products";
 
 export default function Home() {
+
+  
   return (
     <>
       <Hero />

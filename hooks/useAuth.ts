@@ -56,7 +56,7 @@ export function useSessionLifecycle() {
 export function useProtectedAccess(owner: Identity) {
   const { user } = useAuth();
   const router = useRouter();
-  const matches = user?.id === owner.id && user.role === owner.role;
+  const matches = user !== null && user.id === owner.id && user.role === owner.role;
   useEffect(() => {
     // Re-run the route's server guard with the new account's cookie.
     if (user && !matches) router.refresh();

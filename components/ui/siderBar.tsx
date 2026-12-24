@@ -13,16 +13,17 @@ const focusRing =
 export function AdminSidebar({ ownerId, data, children }: { ownerId: string; data: AdminDashboard; children: ReactNode }) {
   const pathname = usePathname();
   const allowed = useAdminAccess(ownerId);
-  if (!allowed) return null;
-  return <DashboardContext.Provider value={data}>
-    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-[12rem_1fr]">
-      <nav aria-label="Administración" className="flex flex-wrap content-start gap-4 sm:flex-col">
-        {[["/admin", "Estadísticas"], ["/admin/users", "Usuarios"], ["/admin/products", "Productos"], ["/admin/orders", "Órdenes"], ["/admin/roles", "Roles"]].map(([href, label]) => {
-          const active = isActivePath(pathname, href, true);
-          return <Link key={href} href={href} aria-current={active ? "page" : undefined} className={`${active ? "font-bold text-amber-700" : "hover:text-ink"} ${focusRing}`}>{label}</Link>;
-        })}
-      </nav>
-      {children}
-    </div>
+  return <DashboardContext.Provider value={allowed ? data : null}>
+    {allowed && (
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-[12rem_1fr]">
+        <nav aria-label="Administración" className="flex flex-wrap content-start gap-4 sm:flex-col">
+          {[["/admin", "Estadísticas"], ["/admin/users", "Usuarios"], ["/admin/products", "Productos"], ["/admin/orders", "Órdenes"], ["/admin/roles", "Roles"]].map(([href, label]) => {
+            const active = isActivePath(pathname, href, true);
+            return <Link key={href} href={href} aria-current={active ? "page" : undefined} className={`${active ? "font-bold text-amber-700" : "hover:text-ink"} ${focusRing}`}>{label}</Link>;
+          })}
+        </nav>
+        {children}
+      </div>
+    )}
   </DashboardContext.Provider>;
 }

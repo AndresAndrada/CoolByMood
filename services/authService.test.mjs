@@ -6,7 +6,7 @@ import { jar, password, routes, unmount } from "./auth-fixture.mjs";
 const { signIn, signOut, currentUser } = await import("./authService.ts");
 const { authStore } = await import("../stores/auth-store/authStore.ts");
 const { useCartStore } = await import("../stores/cart-store/cart-store.ts");
-const { useAuth, useSessionLifecycle } = await import("../hooks/useAuth.ts");
+const { useAuth, useProtectedAccess, useSessionLifecycle } = await import("../hooks/useAuth.ts");
 const { useAdminAccess } = await import("../hooks/useAdminDashboard.ts");
 const { authMock } = await import("../mocks/auth.mock.ts");
 const today = 1_800_000_000_000;
@@ -39,13 +39,34 @@ test("customer login restores from HTTP-only cookie until the exact expiry", asy
   assert.equal(await currentUser(), null);
 });
 
+test("server-authorized initial render ends as soon as verification starts", async () => {
+  await signIn("admin", process.env.MOCK_ADMIN_PASSWORD);
+  const owner = await currentUser();
+  assert.equal(owner.role, "admin");
+  assert.equal(useAdminAccess(owner.id), true);
+  assert.equal(useProtectedAccess(owner), false);
+  const { begin, resolve } = authStore.getState();
+  const pending = begin();
+  assert.equal(useAdminAccess(owner.id), false);
+  resolve(owner, pending);
+  assert.equal(useAdminAccess(owner.id), true);
+
+  resolve({ ...admin, id: "other" }, begin());
+  assert.equal(useAdminAccess(owner.id), false);
+
+  resolve({ ...admin, role: "customer" }, begin());
+  assert.equal(useAdminAccess(owner.id), false);
+});
+
 test("cached admin cannot grant access; verified role and owner must match", async () => {
   localStorage.setItem("cbm-auth", JSON.stringify({ version: 0, state: {
     status: "authenticated", identity: { ...admin, email: "fake@example.org" },
   } }));
   await authStore.persist.rehydrate();
-  assert.equal(useAdminAccess("admin"), false);
+  assert.equal(await currentUser(), null);
+  assert.equal(useProtectedAccess(admin), false);
   useSessionLifecycle();
+  assert.equal(useAdminAccess(admin.id), false);
   await flush();
   assert.equal(authStore.getState().identity, null);
   await useAuth().login("admin", process.env.MOCK_ADMIN_PASSWORD);
@@ -90,6 +111,7 @@ test("a rejected check hides admin data until manual retry succeeds", async t =>
   await useAuth().login("admin", process.env.MOCK_ADMIN_PASSWORD);
   t.mock.method(jar, "get", () => { throw new Error("unavailable"); }, { times: 1 });
   useAuth().retry();
+  assert.equal(useAdminAccess("admin"), false);
   await flush();
   assert.equal(useAuth().status, "unavailable");
   assert.deepEqual(authStore.getState().identity, admin);
@@ -155,6 +177,7 @@ test("logout revokes cookie, ignores delayed successful verification and preserv
   assert.equal(authMock.sessions.has(cookie.value), false);
   assert.equal(useAuth().status, "signed-out");
   assert.equal(authStore.getState().identity, null);
+  assert.equal(useAdminAccess("admin"), false);
   assert.deepEqual(useCartStore.getState().lines, lines);
   assert.equal(sessionStorage.getItem("coolbymood-cart"), stored);
 });

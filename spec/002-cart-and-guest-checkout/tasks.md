@@ -1,9 +1,9 @@
 # Tasks — Spec 002 (Cart & Guest Checkout with WhatsApp Handoff)
 
-- **Status:** Complete — T00–T10 done; reviewer PASS/APPROVED; final verification PASS (2026-12-16)
+- **Status:** T00–T10 verified (PASS, 2026-12-16). T11 implemented; real screen-reader QA pending.
 - **Instruction:** Tasks are ordered and atomic. Do not tick a box until its "Done when" criteria are met and verified. No task claims implementation before it is done.
 - **Decisions:** All product-owner questions are resolved — see `spec.md` §4 (RD13–RD35). Cart state is a per-tab zustand/sessionStorage store (RD21); no shipping amount; optional mock stock; server-authoritative pricing; shared Zod schemas (`zod@^4.6.7`); `WHATSAPP_ORDER_PHONE` env validated lazily (RD31); alias mentioned only; merge only on product + variant + notes; partial-valid cart response (RD25); strip-and-ignore forged fields (RD23); numeric `productId` (RD24); plain no-badge cart link (RD20); admin placeholder only (RD30). Package manager is **npm**; dependencies `zod@^4.6.7` and `zustand@^5.1.0` are already present — **no dependency is installed, upgraded or removed**.
-- **Ordering:** Steps run T00 → T10 with no forward dependencies. End-to-end checkout submission is verified in T08.
+- **Ordering:** T00 → T10 form the completed baseline. T11 is the only RF-025 follow-up.
 
 ---
 
@@ -112,6 +112,20 @@
 
 ---
 
+## RF-025 follow-up
+
+- [ ] **T11 — Implement and verify PDP add-to-cart feedback (RF-025; preserve RF-002).** Follow `plan.md` §9. Change only `components/products/product-purchase-panel.tsx` (validation, existing Zustand lock, independent timers and cleanup) and `components/ui/buttons/button-primary.tsx` (centered spinner, accessible name, log/import cleanup). Leave `Loader` and both stores unchanged.
+  - **Done when — browser:** On desktop and at 360 px, invalid attempts start neither timer nor mutation. With mouse and keyboard, confirm one add per valid activation, a centered spinner and disabled button for 500 ms, no queued duplicates, then the original label and normal availability. Check quantity, variant and notes in the cart.
+  - **Timing and errors:** Add again after 500 ms but before 3,000 ms. Verify the second confirmation survives the first deadline and lasts 3,000 ms from the second success. Exercise a cart rejection and a simulated exception: Spanish error, no stale success, normal button state after 500 ms. Navigate away during each timer window; verify both timers are cleared and another PDP inherits no lock or confirmation.
+  - **Accessible announcements:** With a screen reader, add the same product twice, the second time after unlock but before the first confirmation expires. Verify the identical Spanish success message is announced exactly twice, once per successful add.
+  - **Checkout regression:** Verify `ButtonPrimary` keeps “Revisar pedido” as its visible and accessible name, is disabled during refresh and available afterward, and never shows the PDP spinner. Submit valid guest details and confirm one activation advances to order review exactly once.
+  - **Regression checks:** Confirm no debug output, unexpected console errors or new network requests. Run `npm test`, `npx next typegen`, `npx tsc --noEmit`, `npm run lint` and `npm run build` (isolate the build if a dev server is active). Record results before marking complete.
+
+  - **2026-12-22 verification:** `npm test` 103/103; Next typegen, tsc, lint and isolated production build (25/25) passed. Chrome 1280/360 px: 501-character notes blocked timers and mutation; rapid clicks produced one add per unlock (L ×2, notes QA), centered spinner, no overflow or add requests. Mouse and Enter also verified at 360 px. DOM unlock ~496–501 ms; repeated success lasted ~3002–3004 ms from second insertion. Injected invalid line and exception produced Spanish errors without success and unlocked. PDP navigation at 40/650 ms cleared outstanding timers; destination enabled and blank. No unexpected console output.
+  - **QA:** Two identical additions 1.1 s apart produced exactly two identical DOM insertions in the atomic polite region. Chrome accessibility tree retained the button name. No real screen-reader output available; verify two spoken announcements before checking T11. Guest checkout: held validation on focus; “Revisar pedido” disabled then enabled without spinner, one submit without email reached one review ($37.800). No checkout POST or WhatsApp action.
+
+  - **2026-12-22 QA correction (§9):** The panel displays only its own synchronous add result, without clearing shared notices. Chrome with 50 lines: Remera rejected → client navigation during lock → Buzo enabled with empty feedback → own 50-line rejection → existing S/QA0 line merged twice (1→3 despite duplicate click). DOM unlock 497–513 ms; repeated confirmation expired after 3001 ms. 501 characters blocked loading. No add requests or console errors. Guest refresh disabled/re-enabled “Revisar pedido” without spinner; one submit reached review, only cart validation requests (200). Tests 103/103, typegen, tsc, lint and isolated build 25/25 passed. Real screen-reader check still pending.
+
 ## Requirement → Task Mapping
 
 | Requirement | Tasks |
@@ -140,6 +154,7 @@
 | RF-022 | T06, T07, T09 |
 | RF-023 | T01, T02, T05, T06, T09 |
 | RF-024 | T01, T02 |
+| RF-025 | T11 |
 | RNF-001 | T00, T10 |
 | RNF-002 | T06, T07, T09, T10 |
 | RNF-003 | T04, T06, T07, T09 |

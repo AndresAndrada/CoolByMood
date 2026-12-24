@@ -43,6 +43,7 @@ export function CartEmptyState({
           {notice}
         </p>
       ) : null}
+      
       <Link
         href="/products"
         className={`mt-6 inline-flex min-h-11 items-center justify-center border border-cobalt bg-cobalt px-5 text-sm font-medium text-white transition-colors hover:bg-cobalt/90 ${focusRing}`}
