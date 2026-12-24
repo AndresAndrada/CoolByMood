@@ -13,4 +13,6 @@ export type VerificationOutcome = Identity | null | "unavailable";
 export type AdminDashboard = {
   users: Pick<AuthUser, "id" | "name" | "role">[];
   products: { id: number; name: string; price: number }[];
+  sales: { id: number; userId: string; productId: number; quantity: number; totalPrice: number; date: string }[];
+  orders: { id: number; userId: string; productId: number; quantity: number; totalPrice: number; date: string }[];
 };
