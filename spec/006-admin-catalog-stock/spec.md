@@ -22,6 +22,7 @@ Let the merchant change what customers pay and how many units they can request, 
 
 - **FR-10 — Minimum validation.** When an administrator edits a category minimum, the store shall accept only an integer of at least one or an explicit “not configured” choice. It shall reject zero, negative and fractional values without changing the current minimum.
 - **FR-11 — Pause and reactivate.** When a verified administrator pauses or reactivates quantity pricing for one category, the store shall preserve its minimum and both product prices and leave all other categories unchanged. On reactivation, the server shall evaluate the current rule under FR-04. If either action changes the reviewed total, FR-08 shall apply.
+- **FR-12 — Product stock choices.** When an administrator edits product stock, the store shall offer zero and an explicit “no limit” choice. Zero shall make all inheriting variants unavailable; “no limit” shall remove their shared inventory limit. Neither choice shall change or supersede a variant's own stock, including zero.
 
 ## Acceptance criteria
 
@@ -37,3 +38,4 @@ The quantities and thresholds below are examples, not catalog defaults. Pricing 
 - [ ] **Successful handoff (FR-07–09):** Complete a valid guest checkout once without email and once with it. In each case the WhatsApp summary matches the current reviewed ARS total and includes customization notes. Generating the link leaves stock unchanged.
 - [ ] **Minimum edits (FR-10):** Save one, then try zero, −1 and 1.5 separately; each is rejected and one remains in effect. Explicitly unset the minimum; even a cart that previously qualified now uses regular prices.
 - [ ] **Category isolation (FR-04, FR-08, FR-11):** With two planners at a minimum of two, pausing changes their subtotal from 13,800 to 15,200; reactivating restores 13,800. A qualifying textile line in the same cart keeps its quantity price throughout. After each change to the reviewed total, WhatsApp remains unavailable until reconfirmation.
+- [ ] **Product stock choices (FR-12):** Start with product stock five, S inheriting, M set to three and L set to zero. Save product stock zero: one S is unavailable. Then select and save “no limit”: six S pass stock validation. After each save, three M pass, four M fail and one L fails; the M and L overrides remain three and zero.
