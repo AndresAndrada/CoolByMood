@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { formatARS } from "@/lib/format-ars";
-import type { Product } from "@/lib/mock-products";
+import type { Product } from "@/mocks/mock-products";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt";

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import type { ProductVariant } from "@/lib/mock-products";
+import type { ProductVariant } from "@/mocks/mock-products";
 
 /**
  * Client-side selected-variant state for a product detail view.

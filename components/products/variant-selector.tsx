@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 
-import type { ProductVariant } from "@/lib/mock-products";
+import type { ProductVariant } from "@/mocks/mock-products";
 
 export type VariantSelectorProps = {
   variants: ProductVariant[];

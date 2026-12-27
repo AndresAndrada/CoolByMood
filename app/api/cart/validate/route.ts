@@ -1,5 +1,5 @@
 import { formatARS } from "@/lib/format-ars";
-import { mockProducts } from "@/lib/mock-products";
+import { mockProducts } from "@/mocks/mock-products";
 import { cartRequestSchema } from "@/lib/validation/cart";
 import { validateCartAgainstCatalog } from "@/services/cart-service";
 

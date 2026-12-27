@@ -34,7 +34,7 @@ export default function ButtonPrimary({
       disabled={disabled || loading}
       title={title}
       onClick={onClick}
-      className={`${classes} inline-flex w-full items-center justify-center border border-cobalt bg-cobalt px-5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt sm:w-auto`}
+      className={`${classes} inline-flex w-full items-center justify-center border border-cobalt ${className ? "" : "bg-cobalt"} px-5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt sm:w-auto`}
     >
       {loading ? (
         <>

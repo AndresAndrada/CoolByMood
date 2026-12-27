@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { ProductFilters } from "@/components/products/product-filters";
 import { ProductGrid } from "@/components/products/product-grid";
-import { mockProducts } from "@/lib/mock-products";
+import { mockProducts } from "@/mocks/mock-products";
 
 export const metadata: Metadata = {
   title: "Productos — coolbymood",

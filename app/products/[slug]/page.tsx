@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ProductDetail } from "@/components/products/product-detail";
-import { mockProducts } from "@/lib/mock-products";
+import { mockProducts } from "@/mocks/mock-products";
 import ButtonBack from "@/components/ui/buttons/button-back";
 
 export const instant = false;

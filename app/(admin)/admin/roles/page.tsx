@@ -1,6 +1,6 @@
 "use client";
 
-import RolesComponent from "@/components/admin/dashboard/roles";
+import RolesComponent from "@/components/admin/dashboard/roles/roles";
 import { useAdminDashboard } from "@/hooks/useAdminDashboard";
 
 export default function Roles() {

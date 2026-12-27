@@ -1,4 +1,4 @@
-import type { Product } from "@/lib/mock-products";
+import type { Product } from "@/mocks/mock-products";
 import { ProductCard } from "@/components/products/product-card";
 
 export function ProductGrid({ products }: { products: Product[] }) {

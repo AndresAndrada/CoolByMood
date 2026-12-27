@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { formatARS } from "@/lib/format-ars";
-import type { Product } from "@/lib/mock-products";
+import type { Product } from "@/mocks/mock-products";
 
 import { ProductPurchasePanel } from "@/components/products/product-purchase-panel";
 

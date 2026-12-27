@@ -1,6 +1,6 @@
 "use client";
 
-import UserComponent from "@/components/admin/dashboard/user";
+import UserComponent from "@/components/admin/dashboard/user/user";
 import { useAdminDashboard } from "@/hooks/useAdminDashboard";
 
 export default function UsersPage() {
